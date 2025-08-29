@@ -92,7 +92,28 @@ namespace SampleApp
             
             // For checking purposes
             renderer.DrawRectangle(translucentBrush, rect);
-            
+
+
+
+            var justifyLayout = new XRect(0, 30, 350, 520);
+            var justifytext =
+                "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum eleifend nibh at luctus posuere. Donec dictum elit ex, id consequat risus aliquam sit amet. Aenean ac nunc et massa vulputate rutrum.";
+                              
+            var justifyrect = formatter.GetLayout(
+                justifytext,
+                font,
+                brush,
+                justifyLayout);
+            justifyrect.Location = new XPoint(100, 150);
+            // Draw the string with justify alignment
+            formatter.DrawString(justifytext, font, brush, justifyrect, new TextFormatAlignment()
+            {
+                Horizontal = XParagraphAlignment.Justify,
+                Vertical = XVerticalAlignment.Middle
+            });
+            // For checking purposes
+            renderer.DrawRectangle(translucentBrush, justifyrect);
+
             SaveDocument(document, outName);
 
             System.Console.WriteLine("Done!");
