@@ -219,16 +219,22 @@ namespace PdfSharpCore.Drawing.Layout
             }
 
             int count = _blocks.Count;
-            foreach (var line in lines)
+            int lineCount = lines.Length;
+            for (var lineIndex = 0; lineIndex < lineCount; lineIndex++)
             {
+                var line = lines[lineIndex];
                 var lineBlocks = line as Block[] ?? line.ToArray();
-                if (Alignment == XParagraphAlignment.Justify)
+                
+                // If alignment is Justify, leave last paragraph lines to be Left justified
+                if (Alignment == XParagraphAlignment.Justify && lineIndex != lineCount - 1 && lineBlocks.First().Alignment == XParagraphAlignment.Default)
                 {
                     var locationX = dx;
-                    var gapSize = (layoutRectangle.Width - lineBlocks.Select(l => l.Width).Sum())/ (lineBlocks.Count() - 1);
+                    var gapSize = (layoutRectangle.Width - lineBlocks.Select(l => l.Width).Sum()) / 
+                                  (lineBlocks.Count(b => b.Width != 0) - 1);
                     foreach (var block in lineBlocks)
                     {
-                        _gfx.DrawString(block.Text.Trim(), font, brush, locationX, dy + lineBlocks.First().Location.Y, XStringFormats.TopLeft);
+                        if(block.Width != 0)
+                            _gfx.DrawString(block.Text.Trim(), font, brush, locationX, dy + lineBlocks.First().Location.Y, XStringFormats.TopLeft);
                         locationX += block.Width + gapSize;
                     }
                 }
