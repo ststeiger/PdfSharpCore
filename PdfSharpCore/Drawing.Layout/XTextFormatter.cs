@@ -229,12 +229,12 @@ namespace PdfSharpCore.Drawing.Layout
                 if (Alignment == XParagraphAlignment.Justify && lineIndex != lineCount - 1 && lineBlocks.First().Alignment == XParagraphAlignment.Default)
                 {
                     var locationX = dx;
-                    var gapSize = (layoutRectangle.Width - lineBlocks.Select(l => l.Width).Sum()) /
-                                  (lineBlocks.Count() - 1);
+                    var gapSize = (layoutRectangle.Width - lineBlocks.Select(l => l.Width).Sum()) / 
+                                  (lineBlocks.Count(b => b.Width != 0) - 1);
                     foreach (var block in lineBlocks)
                     {
-                        _gfx.DrawString(block.Text.Trim(), font, brush, locationX, dy + lineBlocks.First().Location.Y,
-                            XStringFormats.TopLeft);
+                        if(block.Width != 0)
+                            _gfx.DrawString(block.Text.Trim(), font, brush, locationX, dy + lineBlocks.First().Location.Y, XStringFormats.TopLeft);
                         locationX += block.Width + gapSize;
                     }
                 }
