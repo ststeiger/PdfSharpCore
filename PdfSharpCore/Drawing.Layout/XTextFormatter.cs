@@ -225,8 +225,8 @@ namespace PdfSharpCore.Drawing.Layout
                 var line = lines[lineIndex];
                 var lineBlocks = line as Block[] ?? line.ToArray();
                 
-                // If alignment is Justify, leave last line to be Left justified
-                if (Alignment == XParagraphAlignment.Justify && lineIndex != lineCount - 1)
+                // If alignment is Justify, leave last paragraph lines to be Left justified
+                if (Alignment == XParagraphAlignment.Justify && lineIndex != lineCount - 1 && lineBlocks.First().Alignment == XParagraphAlignment.Default)
                 {
                     var locationX = dx;
                     var gapSize = (layoutRectangle.Width - lineBlocks.Select(l => l.Width).Sum()) /
